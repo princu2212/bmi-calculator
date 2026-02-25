@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium, glassmorphism-style online calculator built with Tailwind CSS. Perform basic arithmetic with a beautiful, responsive interface.">
+    <meta name="keywords" content="calculator, online calculator, glassmorphism, tailwind css, javascript calculator, aesthetic calculator, premium design">
+    <meta name="author" content="Antigravity">
+    <meta property="og:title" content="Premium Deep Ocean Calculator">
+    <meta property="og:description" content="Experience the most beautiful calculator on the web. Deep ocean aesthetics with powerful functionality.">
+    <meta property="og:type" content="website">
+    
+    <title>Deep Ocean Calculator | Premium Tool</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        deepBlue: '#0f172a',
+                        oceanBlue: '#0ea5e9',
+                        cyanGlow: '#22d3ee',
+                        tealAccent: '#14b8a6',
+                        glass: 'rgba(15, 23, 42, 0.6)',
+                        glassBorder: 'rgba(56, 189, 248, 0.3)',
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.5)',
+                        'neon': '0 0 20px rgba(34, 211, 238, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-[#001E3C] to-slate-900 min-h-screen flex items-center justify-center p-4 selection:bg-cyan-500 selection:text-white font-sans overflow-hidden">
+
+    <!-- Background Orbs -->
+    <div class="fixed top-20 left-20 w-80 h-80 bg-blue-600 rounded-full mix-blend-screen filter blur-[100px] opacity-30 animate-blob"></div>
+    <div class="fixed top-40 right-20 w-80 h-80 bg-teal-500 rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob animation-delay-2000"></div>
+    <div class="fixed -bottom-8 left-1/3 w-96 h-96 bg-cyan-600 rounded-full mix-blend-screen filter blur-[100px] opacity-30 animate-blob animation-delay-4000"></div>
+
+    <!-- Calculator Container -->
+    <div class="relative bg-slate-900/40 backdrop-blur-2xl border border-white/10 rounded-3xl shadow-glass overflow-hidden w-full max-w-sm z-10 p-6 rings-1 ring-white/5">
+        
+        <!-- Display -->
+        <div class="mb-6 flex flex-col items-end justify-end h-32 p-4 rounded-2xl bg-black/20 text-white shadow-inner">
+            <div id="previous-operand" class="text-rgba(255,255,255,0.6) text-sm font-light h-6 mb-1 tracking-wider overflow-hidden"></div>
+            <div id="current-operand" class="text-5xl font-semibold tracking-tight break-all">0</div>
+        </div>
+
+        <!-- Keypad -->
+        <div class="grid grid-cols-4 gap-4">
+            
+            <!-- Row 1 -->
+            <button class="btn-secondary group text-white" data-action="clear">
+                <span class="group-hover:scale-110 transition-transform block">AC</span>
+            </button>
+            <button class="btn-secondary group text-white" data-action="delete">
+                <ion-icon name="backspace-outline" class="group-hover:scale-110 transition-transform text-xl"></ion-icon>
+            </button>
+            <button class="btn-secondary group text-white" data-action="percent">
+                <span class="group-hover:scale-110 transition-transform block text-xl">%</span>
+            </button>
+            <button class="btn-primary group text-white" data-operation="÷">
+                <span class="group-hover:scale-110 transition-transform block text-2xl">÷</span>
+            </button>
+
+            <!-- Row 2 -->
+            <button class="btn-number group text-white" data-number="7">
+                <span class="group-hover:scale-110 transition-transform block">7</span>
+            </button>
+            <button class="btn-number group text-white" data-number="8">
+                <span class="group-hover:scale-110 transition-transform block">8</span>
+            </button>
+            <button class="btn-number group text-white" data-number="9">
+                <span class="group-hover:scale-110 transition-transform block">9</span>
+            </button>
+            <button class="btn-primary group text-white" data-operation="×">
+                <span class="group-hover:scale-110 transition-transform block text-2xl">×</span>
+            </button>
+
+            <!-- Row 3 -->
+            <button class="btn-number group text-white" data-number="4">
+                <span class="group-hover:scale-110 transition-transform block">4</span>
+            </button>
+            <button class="btn-number group text-white" data-number="5">
+                <span class="group-hover:scale-110 transition-transform block">5</span>
+            </button>
+            <button class="btn-number group text-white" data-number="6">
+                <span class="group-hover:scale-110 transition-transform block">6</span>
+            </button>
+            <button class="btn-primary group text-white" data-operation="-">
+                <span class="group-hover:scale-110 transition-transform block text-3xl">-</span>
+            </button>
+
+            <!-- Row 4 -->
+            <button class="btn-number group text-white" data-number="1">
+                <span class="group-hover:scale-110 transition-transform block">1</span>
+            </button>
+            <button class="btn-number group text-white" data-number="2">
+                <span class="group-hover:scale-110 transition-transform block">2</span>
+            </button>
+            <button class="btn-number group text-white" data-number="3">
+                <span class="group-hover:scale-110 transition-transform block">3</span>
+            </button>
+            <button class="btn-primary group text-white" data-operation="+">
+                <span class="group-hover:scale-110 transition-transform block text-2xl">+</span>
+            </button>
+
+            <!-- Row 5 -->
+            <button class="btn-number rounded-bl-2xl group text-white" data-number="0">
+                <span class="group-hover:scale-110 transition-transform block">0</span>
+            </button>
+            <button class="btn-number group text-white" data-number=".">
+                <span class="group-hover:scale-110 transition-transform block text-2xl">.</span>
+            </button>
+            <button class="col-span-2 btn-equal group text-white" data-action="compute">
+                <span class="group-hover:scale-110 transition-transform block text-2xl">=</span>
+            </button>
+        </div>
+
+        <!-- Links -->
+        <div class="mt-6 flex justify-center border-t border-white/10 pt-4">
+            <a href="bmi.html" class="flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors text-sm font-medium hover:underline">
+                <ion-icon name="body-outline"></ion-icon>
+                <span>BMI Calculator</span>
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
